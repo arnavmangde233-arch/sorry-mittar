@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry, Bestie! 🥺</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 3px solid #ffb3c6;
+            position: relative;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .sub-heading {
+            color: #d90429;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* STAGE 1: EMOTIONAL QUESTIONS */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: #fff;
+            border: 2px solid #ffccd5;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4a4a4a;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .quiz-option:hover {
+            background: linear-gradient(135deg, #ff477e, #ff7096);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 71, 126, 0.3);
+        }
+
+        /* STAGE 2: HIGHLY INTERACTIVE ROSE PLATFORM */
+        .rose-garden {
+            position: relative;
+            width: 260px;
+            height: 280px;
+            margin: 0 auto 20px;
+        }
+
+        .rose-sticker-base {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            user-select: none;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .interactive-petal {
+            position: absolute;
+            background: radial-gradient(circle at center, #ff2a6d 0%, #ff0a54 70%, #d90429 100%);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.4), 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, opacity 0.6s ease;
+        }
+
+        .interactive-petal:hover {
+            transform: scale(1.15) rotate(5deg);
+            filter: brightness(1.1);
+        }
+
+        .p1 { width: 55px; height: 50px; top: 40px; left: 100px; border-radius: 50%; }
+        .p2 { width: 65px; height: 55px; top: 55px; left: 65px; transform: rotate(-25deg); }
+        .p3 { width: 65px; height: 55px; top: 55px; left: 130px; transform: rotate(25deg); }
+        .p4 { width: 75px; height: 60px; top: 85px; left: 55px; transform: rotate(-50deg); }
+        .p5 { width: 75px; height: 60px; top: 85px; left: 130px; transform: rotate(50deg); }
+
+        .petal-fall-1 { animation: fall1 1.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+        .petal-fall-2 { animation: fall2 1.4s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+        .petal-fall-3 { animation: fall3 1.3s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+        .petal-fall-4 { animation: fall4 1.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+        .petal-fall-5 { animation: fall5 1.6s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+
+        @keyframes fall1 {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(280px) translateX(-40px) rotate(150deg) scale(0.6); opacity: 0; }
+        }
+        @keyframes fall2 {
+            0% { transform: translateY(0) rotate(-25deg); opacity: 1; }
+            100% { transform: translateY(290px) translateX(-80px) rotate(-220deg) scale(0.5); opacity: 0; }
+        }
+        @keyframes fall3 {
+            0% { transform: translateY(0) rotate(25deg); opacity: 1; }
+            100% { transform: translateY(290px) translateX(80px) rotate(240deg) scale(0.5); opacity: 0; }
+        }
+        @keyframes fall4 {
+            0% { transform: translateY(0) rotate(-50deg); opacity: 1; }
+            100% { transform: translateY(300px) translateX(-110px) rotate(-300deg) scale(0.4); opacity: 0; }
+        }
+        @keyframes fall5 {
+            0% { transform: translateY(0) rotate(50deg); opacity: 1; }
+            100% { transform: translateY(300px) translateX(110px) rotate(320deg) scale(0.4); opacity: 0; }
+        }
+
+        .toast-message {
+            background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+            border-left: 5px solid #ff477e;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            color: #d90429;
+            font-weight: 600;
+            margin-top: 15px;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: blockFadeIn 0.4s ease;
+        }
+
+        @keyframes blockFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sorry-img {
+            max-height: 190px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            animation: floatUpDown 3s ease-in-out infinite;
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            align-items: center;
+            height: 80px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 38px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff477e, #ff0a54);
+            color: white;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 8px 22px rgba(255, 71, 126, 0.4);
+        }
+
+        /* NO BUTTON - FIXED POSITION WITH DYNAMIC DODGE */
+        #noBtn {
+            background-color: #74c69d;
+            color: white;
+            transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+        }
+
+        .heart-shower {
+            position: absolute;
+            color: #ff477e;
+            font-size: 24px;
+            animation: floatHeart 2s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-180px) scale(1.6) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: EMOTIONAL QUESTIONS CARD -->
+    <div class="card" id="quizCard">
+        <h1 id="qTitle">Question 1 🥺</h1>
+        <p id="qText">Are you seriously going to stay mad at your favorite, slightly stupid best friend forever over this?</p>
+        <div class="quiz-container" id="qOptions">
+            <div class="quiz-option" onclick="handleQuiz(1)">No, not forever... I guess. ❤️</div>
+            <div class="quiz-option" onclick="handleQuiz(1)">Yes, you really messed up this time! 😤</div>
+        </div>
+    </div>
+
+    <!-- STAGE 2: THE INTERACTIVE ROSE WITH ACTUAL FALLING PETALS -->
+    <div class="card" id="roseCard" style="display: none;">
+        <h1>For My Bestie 🌹</h1>
+        <div class="sub-heading" id="tapPrompt">Tap on Rose Petals for Special Messages ✨</div>
+        
+        <div class="rose-garden">
+            <div class="interactive-petal p1" onclick="pluckPetal(this, 0)"></div>
+            <div class="interactive-petal p2" onclick="pluckPetal(this, 1)"></div>
+            <div class="interactive-petal p3" onclick="pluckPetal(this, 2)"></div>
+            <div class="interactive-petal p4" onclick="pluckPetal(this, 3)"></div>
+            <div class="interactive-petal p5" onclick="pluckPetal(this, 4)"></div>
+            
+            <img class="rose-sticker-base" src="https://thumbs.dreamstime.com/b/cute-red-rose-flower-sticker-cartoon-printable-simple-flat-vector-illustration-useful-web-mobile-app-banner-poster-print-266588812.jpg" alt="Rose Gift">
+        </div>
+
+        <div class="toast-message" id="toastMsg">Every single petal holds a little piece of my truth... Try tapping one! ❤️</div>
+    </div>
+
+    <!-- STAGE 3: THE FINAL APOLOGY AND DODGING DYNAMICS -->
+    <div class="card" id="finalCard" style="display: none;">
+        <div id="apologyContent">
+            <h1 id="mainHeading">Please Forgive Me Now! 🥺</h1>
+            <p>Look, I answered your heart's questions, shared my deepest thoughts on every petal... Aren't you going to let your best friend back in?</p>
+            
+            <div>
+                <img class="sorry-img" src="https://img.freepik.com/premium-vector/vector-cartoon-crying-panda-illustration_844724-2276.jpg" alt="Crying Panda Support">
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" id="yesBtn" onclick="triggerForgiveness()">Yes</button>
+                <button class="btn" id="noBtn" onmouseenter="dodgeButton()" onmousemove="dodgeButton()" onclick="dodgeButton()">No</button>
+            </div>
+        </div>
+
+        <!-- SUCCESS / CELEBRATION SCREEN -->
+        <div id="celebrationContent" style="display: none;">
+            <h1>Yayyy! I Knew It! 🥰❤️</h1>
+            <p>You truly are the absolute best friend in the whole entire world! I knew your big heart would melt. Now give me a smile and text me back right away! ✨</p>
+            <div>
+                <img class="sorry-img" src="https://template.canva.com/EAGmSBWwE8E/1/0/1600w-WeFK21H3784.jpg" alt="Happy Celebration">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- STAGE 1: EMOTIONAL QUIZ GENERATOR ---
+        function handleQuiz(step) {
+            const qTitle = document.getElementById('qTitle');
+            const qText = document.getElementById('qText');
+            const qOptions = document.getElementById('qOptions');
+
+            if (step === 1) {
+                qTitle.innerText = "Question 2 💔";
+                qText.innerText = "Is our beautiful friendship really that fragile to fall apart over one silly misunderstanding?";
+                qOptions.innerHTML = `
+                    <div class="quiz-option" onclick="handleQuiz(2)">Of course not, our bond is way stronger! 🫂</div>
+                    <div class="quiz-option" onclick="handleQuiz(2)">I'm still too upset to think straight! 😡</div>
+                `;
+            } else if (step === 2) {
+                qTitle.innerText = "Final Question... 🥺";
+                qText.innerText = "Do you honestly want your bestie to stay absolutely heartbroken while you hold onto this anger?";
+                qOptions.innerHTML = `
+                    <div class="quiz-option" onclick="transitionToRose()">No... Let's just patch things up! ❤️</div>
+                    <div class="quiz-option" onclick="transitionToRose()">Fine, I'll show some mercy on you... 😂</div>
+                `;
+            }
+        }
+
+        function transitionToRose() {
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('roseCard').style.display = 'block';
+        }
+
+        // --- STAGE 2: PHYSICAL PETAL PLUCKING MECHANICS ---
+        const specialMessages = [
+            "I know I made a mistake, but hurting you was the last thing I ever wanted... 🥺",
+            "Every single hour without talking to you feels incredibly empty and boring! 💔",
+            "I literally don't have another crazy friend like you to share my weirdest thoughts with... 🫂",
+            "Cross my heart, I promise I will be much more careful going forward! ✋",
+            "All the petals are gone! Has your heart melted just a little bit yet? See the surprise! ✨"
+        ];
+
+        let pluckedCount = 0;
+
+        function pluckPetal(petalElement, index) {
+            if (petalElement.classList.contains('plucked')) return;
+
+            petalElement.classList.add('plucked');
+            
+            const animationClass = `petal-fall-${pluckedCount + 1}`;
+            petalElement.classList.add(animationClass);
+
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = specialMessages[index];
+            
+            pluckedCount++;
+
+            if (pluckedCount === 5) {
+                document.getElementById('tapPrompt').innerText = "Click Below to Open Surprise! 👇";
+                document.getElementById('tapPrompt').style.color = "#ff0a54";
+                
+                const toastBox = document.getElementById('toastMsg');
+                toastBox.innerHTML = "<strong>Wow! Click here or on the rose center to unlock your final surprise! ✨</strong>";
+                toastBox.style.cursor = "pointer";
+                toastBox.style.background = "linear-gradient(135deg, #ff477e, #ff7096)";
+                toastBox.style.color = "white";
+                toastBox.onclick = transitionToFinal;
+                
+                document.querySelector('.rose-garden').style.cursor = "pointer";
+                document.querySelector('.rose-garden').onclick = transitionToFinal;
+            }
+        }
+
+        function transitionToFinal() {
+            document.getElementById('roseCard').style.display = 'none';
+            document.getElementById('finalCard').style.display = 'block';
+        }
+
+        // --- STAGE 3: SMART FIXED-DODGING LOGIC ---
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainHeading = document.getElementById('mainHeading');
+        let attemptsToSayNo = 0;
+
+        // Dynamic dodging variables
+        const dodges = [
+            "translate(65px, -15px) rotate(12deg)",
+            "translate(-70px, 20px) rotate(-15deg)",
+            "translate(55px, 25px) rotate(20deg)",
+            "translate(-60px, -25px) rotate(-12deg)",
+            "translate(0px, -45px) rotate(8deg)",
+            "translate(0px, 45px) rotate(-8deg)"
+        ];
+
+        function dodgeButton() {
+            // Pick a dodge transform randomly so it acts unpredictably but stays right there
+            let randomDodge = dodges[Math.floor(Math.random() * dodges.length)];
+            noBtn.style.transform = randomDodge;
+            
+            attemptsToSayNo++;
+
+            // Yes button grows slightly to make it even more compelling!
+            if (attemptsToSayNo >= 2) {
+                let scalingFactor = 1 + (attemptsToSayNo * 0.15);
+                if(scalingFactor <= 1.8) {
+                    yesBtn.style.transform = `scale(${scalingFactor})`;
+                }
+                mainHeading.innerText = "Hehehe, you literally can't click 'No'! 😉❤️";
+                mainHeading.style.color = "#ff0a54";
+            }
+        }
+
+        // --- CELEBRATION SHOWER MECHANICS ---
+        function triggerForgiveness() {
+            document.getElementById('apologyContent').style.display = 'none';
+            document.getElementById('celebrationContent').style.display = 'block';
+            setInterval(spawnHearts, 250);
+        }
+
+        function spawnHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-shower');
+            heart.innerHTML = ['❤️', '💖', '💝', '🌸', '✨'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 80 + 10 + '%';
+            heart.style.bottom = '30px';
+            heart.style.animationDuration = Math.random() * 0.8 + 1.4 + 's';
+            
+            document.getElementById('finalCard').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 2200);
+        }
+    </script>
+</body>
+</html>
